@@ -38,7 +38,7 @@ const APPS=[
  {id:'ishraf',n:'المتابعة الإشرافية',d:'زيارات وتقارير الإشراف على الحلقات والمعلمين',e:'📋',c:'#8a4fd1',u:'https://ibntymyah-ishraf.pages.dev/'},
  {id:'masrofat',n:'المصروفات',d:'الفواتير والمصروفات والتقارير',e:'💰',c:'#c7771a',u:'https://masrofat-ibntaymiyah.pages.dev/'},
  {id:'rawda',n:'روضة الدروس',d:'البرنامج التعليمي التفاعلي للأطفال',e:'🧸',c:'#d94b6a',u:'https://rawda-alduroos.pages.dev/'}];
-const ACCESS={admin:['halaqat','hodoor','ishraf','masrofat','rawda'],supervisor:['halaqat','hodoor','ishraf','masrofat','rawda'],teacher:['halaqat','hodoor']};
+const ACCESS={admin:['halaqat','hodoor','ishraf','masrofat','rawda'],supervisor:['halaqat','hodoor','ishraf','masrofat','rawda'],teacher:['halaqat','hodoor','rawda']};
 const ROLE_AR={admin:'مدير',supervisor:'مشرف',teacher:'معلم'};
 const LS='ibt_portal';const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let SES=null;try{SES=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
