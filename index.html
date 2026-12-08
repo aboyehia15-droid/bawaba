@@ -55,7 +55,7 @@ function login(){$('#app').innerHTML=`<div class="card login"><h2>تسجيل ا�
  $('#go').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};$('#u').focus()}
 function home(){const u=SES.user,ids=ACCESS[u.role]||[],list=APPS.filter(a=>ids.includes(a.id));
  $('#app').innerHTML=`<div class="card"><div class="top"><h2>مرحبًا ${esc(u.name)} <span class="role">${ROLE_AR[u.role]||esc(u.role)}</span></h2><button class="btn ghost" id="out">🚪 خروج</button></div>
- ${list.length?`<div class="grid">${list.map(a=>`<a class="app" href="${a.u}" style="--c:${a.c}"><span class="ic"><img src="icons/${a.id}.png?v=1" alt="" onerror="this.replaceWith(document.createTextNode('${a.e}'))"></span><b>${a.n}</b><span>${a.d}</span></a>`).join('')}</div>`:'<p>لا توجد تطبيقات متاحة لحسابك. راجع الإدارة.</p>'}</div>`;
+ ${list.length?`<div class="grid">${list.map(a=>`<a class="app" href="${a.u}" style="--c:${a.c}"><span class="ic"><img src="icons/${a.id}.png?v=2" alt="" onerror="this.replaceWith(document.createTextNode('${a.e}'))"></span><b>${a.n}</b><span>${a.d}</span></a>`).join('')}</div>`:'<p>لا توجد تطبيقات متاحة لحسابك. راجع الإدارة.</p>'}</div>`;
  $('#out').onclick=()=>{SES=null;save();login()}}
 async function check(){try{const r=await api('hasSecret');if(r&&r.auth===false){SES=null;save();login()}}catch(e){}}
 if(SES&&SES.token){home();check()}else login();
