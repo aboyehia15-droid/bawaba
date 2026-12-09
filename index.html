@@ -4,63 +4,272 @@
 <title>بوابة مجمع ابن تيمية القرآني</title>
 <meta name="theme-color" content="#0e6b5c"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{--g:#0e6b5c;--g2:#12866f;--bg:#f3f6f5;--ink:#17322c;--mut:#5f7671}
+:root{--g:#0e6b5c;--g2:#12866f;--bg:#f3f6f5;--ink:#17322c;--mut:#5f7671;--line:#dde7e4;--red:#b3261e}
 *{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 header{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;padding:18px 16px 56px;text-align:center}
 .logos{display:flex;justify-content:center;gap:14px;align-items:center}.logos img{height:58px;background:#fff;border-radius:14px;padding:4px}
 h1{margin:12px 0 4px;font-size:1.6rem}header p{margin:0;opacity:.9}
-main{max-width:980px;margin:-40px auto 30px;padding:0 14px}
-.card{background:#fff;border-radius:20px;box-shadow:0 8px 28px rgba(14,107,92,.12);padding:22px}
+main{max-width:1000px;margin:-40px auto 30px;padding:0 14px}
+.card{background:#fff;border-radius:20px;box-shadow:0 8px 28px rgba(14,107,92,.12);padding:22px;margin-bottom:16px}
 .login{max-width:420px;margin:auto}.login h2{margin:0 0 14px;text-align:center}
-label{display:block;font-weight:600;margin:10px 0 6px}input{width:100%;padding:13px 14px;border:1.5px solid #cfdcd8;border-radius:12px;font:inherit;font-size:1.05rem}
-input:focus{outline:none;border-color:var(--g)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer;background:var(--g);color:#fff}
-.btn.w{width:100%;margin-top:16px}.btn.ghost{background:#e7f1ee;color:var(--g)}.btn:disabled{opacity:.6}
-.err{color:#b3261e;background:#fdecea;border-radius:10px;padding:10px;margin-top:12px;display:none}
-.hint{color:var(--mut);font-size:.9rem;text-align:center;margin-top:12px}
+label{display:block;font-weight:600;margin:10px 0 6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid #cfdcd8;border-radius:12px;font:inherit;font-size:1rem;background:#fff;color:inherit}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
+input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--g);vertical-align:middle;margin:0}
+input[type=color]{padding:3px;height:46px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;background:var(--g);color:#fff;text-decoration:none;white-space:nowrap}
+.btn.w{width:100%;margin-top:16px}.btn.ghost{background:#e7f1ee;color:var(--g)}.btn.red{background:#fdecea;color:var(--red)}.btn.sm{padding:7px 11px;font-size:.9rem;border-radius:10px}.btn:disabled{opacity:.6;cursor:default}
+.err{color:var(--red);background:#fdecea;border-radius:10px;padding:10px;margin-top:12px;display:none}
+.hint{color:var(--mut);font-size:.9rem;margin:8px 0}.center{text-align:center}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.top h2{margin:0}.role{display:inline-block;background:#e7f1ee;color:var(--g);border-radius:999px;padding:3px 12px;font-size:.9rem;margin-inline-start:6px}
+.top h2{margin:0}.acts{display:flex;gap:8px;flex-wrap:wrap}
+.role{display:inline-block;background:#e7f1ee;color:var(--g);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:600}
+.role.admin{background:#fde7d6;color:#9a4a10}.role.supervisor{background:#ece3fb;color:#6a3bb0}.role.staff{background:#e3ecfb;color:#24589e}.role.off{background:#eee;color:#777}
+.sec-t{margin:22px 0 12px;font-size:1.15rem;color:var(--g);display:flex;align-items:center;gap:8px}.sec-t:after{content:"";flex:1;height:1px;background:var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .app{--c:var(--g);display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:#fff;border-radius:18px;padding:18px;border:2px solid transparent;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:.15s}
 .app:hover,.app:focus{border-color:var(--c);transform:translateY(-2px)}
-.ic{width:84px;height:84px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.15);display:grid;place-items:center;font-size:2.2rem}.ic img{width:100%;height:100%;object-fit:cover;display:block}
+.ic{width:84px;height:84px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.15);display:grid;place-items:center;font-size:2.2rem;flex:none}.ic img{width:100%;height:100%;object-fit:cover;display:block}
+.ic.s{width:44px;height:44px;border-radius:12px;font-size:1.4rem}
 .app b{font-size:1.2rem}.app span{color:var(--mut);font-size:.92rem;line-height:1.5}
+.news{border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#eef6ff;border-inline-start:5px solid #2f6fd1}
+.news.ok{background:#e9f7ef;border-color:#1e8e4e}.news.warn{background:#fff4e5;border-color:#d9822b}
+.news b{display:block;margin-bottom:3px}.news div{white-space:pre-wrap;line-height:1.6}
+.info{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.info a,.info div{display:flex;gap:8px;align-items:center;background:#f5f9f8;border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none}
 footer{text-align:center;color:var(--mut);font-size:.85rem;padding:10px 0 24px}
+/* الإعدادات */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;font:inherit;font-weight:700;padding:10px 14px;border-radius:12px;cursor:pointer;color:var(--mut);white-space:nowrap}
+.tab.on{background:#e7f1ee;color:var(--g)}
+.row{display:flex;gap:10px;align-items:center;padding:11px 10px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.row .gr{flex:1;min-width:0}.row .gr b{display:block}.row .gr small{color:var(--mut)}
+.row.click{cursor:pointer;border-radius:12px}.row.click:hover{background:#f5f9f8}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.9rem;cursor:pointer}.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}@media(max-width:600px){.g2{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse}.tbl th,.tbl td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:center}.tbl th:first-child,.tbl td:first-child{text-align:start}
+.tblw{overflow-x:auto}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:500;margin:0;padding:8px 10px;background:#f5f9f8;border-radius:10px;cursor:pointer}
+.checks label.dis{opacity:.5;cursor:not-allowed}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0}.sw label{margin:0}
+.savebar{position:sticky;bottom:10px;background:#17322c;color:#fff;border-radius:14px;padding:10px 14px;display:none;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:5}
+.savebar.show{display:flex}
+.mask{position:fixed;inset:0;background:rgba(10,30,25,.45);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow-y:auto;z-index:20}
+.modal{background:#fff;border-radius:20px;max-width:620px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal h3{margin:0 0 6px}.mfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.cred{background:#f5f9f8;border:1.5px dashed var(--g);border-radius:12px;padding:12px;white-space:pre-wrap;line-height:1.8;margin-top:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17322c;color:#fff;padding:11px 18px;border-radius:12px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.muted{color:var(--mut)}.small{font-size:.88rem}.warn-t{color:#a15c00}
+.loading{color:var(--mut);text-align:center;padding:30px}
 </style></head><body>
-<header><div class="logos"><img src="logo_taalam.jpg" alt=""><img src="logo_ibn.jpg" alt=""></div><h1>بوابة مجمع ابن تيمية القرآني</h1><p>كل تطبيقات المجمع في مكان واحد</p></header>
+<header><div class="logos"><img src="logo_taalam.jpg" alt=""><img src="logo_ibn.jpg" alt=""></div><h1 id="ttl">بوابة مجمع ابن تيمية القرآني</h1><p id="sub">كل تطبيقات المجمع في مكان واحد</p></header>
 <main id="app"></main>
-<footer>جمعية تعلّم · مجمع ابن تيمية القرآني</footer>
+<footer id="foot">جمعية تعلّم · مجمع ابن تيمية القرآني</footer>
 <script>
 const SERVER='https://script.google.com/macros/s/AKfycby9ujTIa9kMjLLriNtv336TgpKCy1QCDpqsH1-YN9anMq2rZdQFLrgHSKABIv8Ltxv1Ug/exec';
-const APPS=[
- {id:'halaqat',n:'متابعة الحلقات',d:'الطلاب والحلقات والحفظ والنورانية وأولياء الأمور',e:'📗',c:'#0e6b5c',u:'https://halaqat-ibntaymiyah.pages.dev/'},
- {id:'hodoor',n:'الحضور والانصراف',d:'تسجيل حضور وانصراف المعلمين والموظفين',e:'🕒',c:'#2f6fd1',u:'https://hodoor-ibntaymiyah.pages.dev/'},
- {id:'ishraf',n:'المتابعة الإشرافية',d:'زيارات وتقارير الإشراف على الحلقات والمعلمين',e:'📋',c:'#8a4fd1',u:'https://ibntymyah-ishraf.pages.dev/'},
- {id:'masrofat',n:'المصروفات',d:'الفواتير والمصروفات والتقارير',e:'💰',c:'#c7771a',u:'https://masrofat-ibntaymiyah.pages.dev/'},
- {id:'rawda',n:'روضة الدروس',d:'البرنامج التعليمي التفاعلي للأطفال',e:'🧸',c:'#d94b6a',u:'https://rawda-alduroos.pages.dev/'}];
-const ACCESS={admin:['halaqat','hodoor','ishraf','masrofat','rawda'],supervisor:['halaqat','hodoor','ishraf','masrofat','rawda'],teacher:['halaqat','hodoor','rawda']};
-const ROLE_AR={admin:'مدير',supervisor:'مشرف',teacher:'معلم'};
-const LS='ibt_portal';const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PORTAL_URL='https://ibntaymiyah.pages.dev/';
+const SYS=['halaqat','hodoor','ishraf','masrofat','rawda'];
+// احتياطي قبل أول اتصال بالخادم
+const FALLBACK=[
+ {id:'halaqat',n:'متابعة الحلقات',d:'الطلاب والحلقات والحفظ والنورانية وأولياء الأمور',e:'📗',c:'#0e6b5c',u:'https://halaqat-ibntaymiyah.pages.dev/',sec:'apps'},
+ {id:'hodoor',n:'الحضور والانصراف',d:'تسجيل حضور وانصراف المعلمين والموظفين',e:'🕒',c:'#2f6fd1',u:'https://hodoor-ibntaymiyah.pages.dev/',sec:'apps'},
+ {id:'ishraf',n:'المتابعة الإشرافية',d:'زيارات وتقارير الإشراف على الحلقات والمعلمين',e:'📋',c:'#8a4fd1',u:'https://ibntymyah-ishraf.pages.dev/',sec:'apps'},
+ {id:'masrofat',n:'المصروفات',d:'الفواتير والمصروفات والتقارير',e:'💰',c:'#c7771a',u:'https://masrofat-ibntaymiyah.pages.dev/',sec:'apps'},
+ {id:'rawda',n:'روضة الدروس',d:'البرنامج التعليمي التفاعلي للأطفال',e:'🧸',c:'#d94b6a',u:'https://rawda-alduroos.pages.dev/',sec:'apps'}];
+const FB_ACCESS={admin:SYS,supervisor:SYS,teacher:['halaqat','hodoor','rawda'],staff:[]};
+const ROLES=['admin','supervisor','teacher','staff'];
+const ROLE_AR={admin:'مدير',supervisor:'مشرف',teacher:'معلم',staff:'موظف'};
+const ROLE_D={admin:'كل التطبيقات والإعدادات',supervisor:'حسب جدول الصلاحيات',teacher:'حسب جدول الصلاحيات',staff:'للبوابة فقط — لا يدخل «متابعة الحلقات»'};
+const LEVELS={info:'ℹ️ عادي',ok:'✅ خبر سار',warn:'⚠️ مهم'};
+const LS='ibt_portal',LSH='ibt_portal_home';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>{u=String(u||'').trim();return /^(https?:|tel:|mailto:)/i.test(u)?u:(u&&!/^[a-z]+:/i.test(u)&&/\./.test(u)?'https://'+u:'#')};
+const rid=p=>p+Math.random().toString(36).slice(2,9);
 let SES=null;try{SES=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){}
-const save=()=>{try{SES?localStorage.setItem(LS,JSON.stringify(SES)):localStorage.removeItem(LS)}catch(e){}};
-async function api(action,p={}){const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,token:SES&&SES.token},p)),redirect:'follow'});return r.json()}
-function login(){$('#app').innerHTML=`<div class="card login"><h2>تسجيل الدخول</h2>
+const save=()=>{try{SES?localStorage.setItem(LS,JSON.stringify(SES)):(localStorage.removeItem(LS),localStorage.removeItem(LSH))}catch(e){}};
+const getH=()=>{try{return JSON.parse(localStorage.getItem(LSH)||'null')}catch(e){return null}};
+const putH=h=>{try{localStorage.setItem(LSH,JSON.stringify(h))}catch(e){}};
+async function api(action,p={}){const r=await fetch(SERVER,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action,token:SES&&SES.token},p)),redirect:'follow'});const j=await r.json();if(j&&j.auth===false&&action!=='login'){SES=null;save();login();throw new Error(j.error||'انتهت الجلسة')}return j}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('✔️ نُسخ'),()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('✔️ نُسخ')}catch(e){}a.remove()})}
+function modal(html){const m=document.createElement('div');m.className='mask';m.innerHTML=`<div class="modal">${html}</div>`;document.body.appendChild(m);m.addEventListener('mousedown',e=>{if(e.target===m)m.remove()});m.close=()=>m.remove();return m}
+function confirmBox(t){return new Promise(res=>{const m=modal(`<h3>تأكيد</h3><p>${esc(t)}</p><div class="mfoot"><button class="btn red" data-y>نعم</button><button class="btn ghost" data-n>إلغاء</button></div>`);$('[data-y]',m).onclick=()=>{m.close();res(true)};$('[data-n]',m).onclick=()=>{m.close();res(false)}})}
+function applyInfo(info){if(!info)return;if(info.title){$('#ttl').textContent=info.title;document.title=info.title}if(info.sub!=null)$('#sub').textContent=info.sub;if(info.footer!=null)$('#foot').textContent=info.footer}
+function icon(a,cls=''){const src=a.img?a.img:(SYS.includes(a.id)?`icons/${a.id}.png?v=2`:'');const em=esc(a.e||'🔗');return `<span class="ic ${cls}">${src?`<img src="${esc(src)}" alt="" onerror="this.parentNode.textContent='${em}'">`:em}</span>`}
+
+/* ——— الدخول ——— */
+function login(){VIEW='login';$('#app').innerHTML=`<div class="card login"><h2>تسجيل الدخول</h2>
  <label for="u">اسم المستخدم أو رقم الجوال</label><input id="u" autocomplete="username" dir="auto">
  <label for="p">كلمة المرور</label><input id="p" type="password" autocomplete="current-password">
  <button class="btn w" id="go">دخول</button><div class="err" id="err"></div>
- <p class="hint">الحساب نفسه الذي تدخل به إلى «متابعة الحلقات»</p></div>`;
+ <p class="hint center">إن نسيت بياناتك اطلبها من إدارة المجمع</p></div>`;
  const go=async()=>{const b=$('#go'),er=$('#err');er.style.display='none';b.disabled=true;b.textContent='⏳ جارٍ الدخول…';
-  try{const r=await api('login',{username:$('#u').value.trim(),password:$('#p').value});if(!r.ok)throw new Error(r.error||'تعذّر الدخول');SES={token:r.token,user:{id:r.user.id,name:r.user.name,role:r.user.role}};save();home()}
+  try{const r=await api('login',{username:$('#u').value.trim(),password:$('#p').value,app:'portal'});if(!r.ok)throw new Error(r.error||'تعذّر الدخول');SES={token:r.token,user:{id:r.user.id,name:r.user.name,role:r.user.role}};save();home()}
   catch(e){er.textContent='⚠️ '+(e instanceof TypeError?'تعذّر الاتصال — تحقق من الإنترنت':e.message);er.style.display='block'}b.disabled=false;b.textContent='دخول'};
- $('#go').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};$('#u').focus()}
-function home(){const u=SES.user,ids=ACCESS[u.role]||[],list=APPS.filter(a=>ids.includes(a.id));
- $('#app').innerHTML=`<div class="card"><div class="top"><h2>مرحبًا ${esc(u.name)} <span class="role">${ROLE_AR[u.role]||esc(u.role)}</span></h2><button class="btn ghost" id="out">🚪 خروج</button></div>
- ${list.length?`<div class="grid">${list.map(a=>`<a class="app" href="${a.u}" style="--c:${a.c}"><span class="ic"><img src="icons/${a.id}.png?v=2" alt="" onerror="this.replaceWith(document.createTextNode('${a.e}'))"></span><b>${a.n}</b><span>${a.d}</span></a>`).join('')}</div>`:'<p>لا توجد تطبيقات متاحة لحسابك. راجع الإدارة.</p>'}</div>`;
- $('#out').onclick=()=>{SES=null;save();login()}}
-async function check(){try{const r=await api('hasSecret');if(r&&r.auth===false){SES=null;save();login()}}catch(e){}}
-if(SES&&SES.token){home();check()}else login();
-if('serviceWorker'in navigator){}
-</script><!-- زر العين: يُظهر/يُخفي كلمة المرور في كل خانة كلمة مرور (بما فيها التي تظهر لاحقاً) -->
+ $('#go').onclick=go;$('#p').onkeydown=e=>{if(e.key==='Enter')go()};$('#u').focus();
+ api('portalPublic').then(r=>r.ok&&applyInfo(r.info)).catch(()=>{})}
+
+/* ——— الصفحة الرئيسية ——— */
+let VIEW='home';
+function home(){VIEW='home';const h=getH();if(h)drawHome(h);else{const u=SES.user,ids=FB_ACCESS[u.role]||[];drawHome({me:u,items:FALLBACK.filter(a=>u.role==='admin'||ids.includes(a.id)),sections:[{id:'apps',n:'تطبيقات المجمع'}],news:[],admin:u.role==='admin',loading:1})}
+ api('portalHome').then(r=>{if(r.ok){putH(r);if(VIEW==='home'&&!$('.mask'))drawHome(r)}}).catch(()=>{})}
+function drawHome(h){if(VIEW!=='home')return;applyInfo(h.info);const u=h.me||SES.user;
+ const secs=(h.sections||[]).slice();(h.items||[]).forEach(a=>{if(!secs.some(s=>s.id===a.sec))secs.push({id:a.sec,n:'أخرى'})});
+ const blocks=secs.map(s=>{const l=(h.items||[]).filter(a=>(a.sec||'apps')===s.id);if(!l.length)return'';return `${secs.length>1?`<h3 class="sec-t">${esc(s.n)}</h3>`:''}<div class="grid">${l.map(a=>`<a class="app" href="${esc(safeUrl(a.u))}" ${a.tab?'target="_blank" rel="noopener"':''} style="--c:${esc(a.c||'#0e6b5c')}">${icon(a)}<b>${esc(a.n)}</b>${a.d?`<span>${esc(a.d)}</span>`:''}</a>`).join('')}</div>`}).join('');
+ const i=h.info||{},inf=[i.phone&&`<a href="tel:${esc(i.phone)}">📞 ${esc(i.phone)}</a>`,i.wa&&`<a href="https://wa.me/${esc(String(i.wa).replace(/\D/g,'').replace(/^0/,'966'))}" target="_blank" rel="noopener">💬 واتساب: ${esc(i.wa)}</a>`,i.email&&`<a href="mailto:${esc(i.email)}">✉️ ${esc(i.email)}</a>`,i.map&&`<a href="${esc(safeUrl(i.map))}" target="_blank" rel="noopener">📍 موقع المجمع</a>`,i.hours&&`<div>🕘 ${esc(i.hours)}</div>`].filter(Boolean);
+ $('#app').innerHTML=`<div id="homeV"><div class="card"><div class="top"><h2>مرحبًا ${esc(u.name)} <span class="role ${esc(u.role)}">${ROLE_AR[u.role]||esc(u.role)}</span></h2><div class="acts">${h.admin?'<button class="btn ghost" id="set">⚙️ الإعدادات</button>':''}<button class="btn ghost" id="out">🚪 خروج</button></div></div>
+ ${(h.news||[]).map(n=>`<div class="news ${esc(n.lvl)}">${n.t?`<b>📢 ${esc(n.t)}</b>`:''}${n.b?`<div>${esc(n.b)}</div>`:''}</div>`).join('')}
+ ${blocks||(h.loading?'<p class="loading">⏳</p>':'<p>لا توجد تطبيقات متاحة لحسابك. راجع الإدارة.</p>')}</div>
+ ${(i.about||inf.length)?`<div class="card">${i.about?`<h3 style="margin-top:0">عن المجمع</h3><p style="white-space:pre-wrap;line-height:1.8">${esc(i.about)}</p>`:''}${inf.length?`<div class="info">${inf.join('')}</div>`:''}</div>`:''}</div>`;
+ $('#out').onclick=()=>{SES=null;save();login()};const st=$('#set');if(st)st.onclick=()=>settings()}
+
+/* ——— الإعدادات (للمدير) ——— */
+let A=null,TAB='users',DIRTY=false,UQ='',UR='';
+async function settings(){VIEW='set';$('#app').innerHTML='<div class="card" id="setV"><p class="loading">⏳ جارٍ تحميل الإعدادات…</p></div>';
+ try{const r=await api('portalAdmin');if(!r.ok)throw new Error(r.error);A=r;DIRTY=false;drawSet()}catch(e){$('#setV').innerHTML=`<p class="err" style="display:block">⚠️ ${esc(e.message)}</p><button class="btn ghost" onclick="home()">رجوع</button>`}}
+const TABS=[['users','👥 المستخدمون'],['perms','🔐 الصلاحيات'],['items','🧩 التطبيقات والروابط'],['news','📢 الإعلانات'],['info','🏫 بيانات المجمع']];
+function drawSet(){const c=A.cfg;$('#app').innerHTML=`<div class="card" id="setV"><div class="top"><h2>⚙️ إعدادات البوابة</h2><button class="btn ghost" id="back">→ رجوع للبوابة</button></div>
+ <div class="tabs">${TABS.map(([k,n])=>`<button class="tab ${TAB===k?'on':''}" data-t="${k}">${n}</button>`).join('')}</div><div id="tabB"></div>
+ <div class="savebar ${DIRTY?'show':''}" id="sb"><span>لديك تغييرات غير محفوظة</span><span class="acts"><button class="btn sm" id="sv">💾 حفظ</button><button class="btn sm ghost" id="undo">تراجع</button></span></div></div>`;
+ $$('.tab').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;drawSet()});
+ $('#back').onclick=async()=>{if(DIRTY&&!(await confirmBox('توجد تغييرات غير محفوظة. الخروج بدون حفظ؟')))return;DIRTY=false;home()};
+ $('#sv').onclick=saveCfg;$('#undo').onclick=settings;
+ ({users:tUsers,perms:tPerms,items:tItems,news:tNews,info:tInfo})[TAB]()}
+function dirty(){DIRTY=true;const b=$('#sb');if(b)b.classList.add('show')}
+async function saveCfg(){const b=$('#sv');b.disabled=true;b.textContent='⏳';try{const r=await api('portalSave',{cfg:A.cfg});if(!r.ok)throw new Error(r.error);A.cfg=r.cfg;DIRTY=false;toast('✔️ تم الحفظ');localStorage.removeItem(LSH);drawSet()}catch(e){toast('⚠️ '+e.message);b.disabled=false;b.textContent='💾 حفظ'}}
+const appsOf=u=>{const c=A.cfg;if(u.role==='admin')return c.items.map(x=>x.id);const ov=c.userApps[u.id];return (Array.isArray(ov)?ov:(c.roles[u.role]||[])).filter(id=>!(u.role==='staff'&&id==='halaqat'))};
+const itemName=id=>(A.cfg.items.find(x=>x.id===id)||{}).n||id;
+
+/* المستخدمون */
+function tUsers(){const us=A.users.slice().sort((a,b)=>ROLES.indexOf(a.role)-ROLES.indexOf(b.role)||a.name.localeCompare(b.name,'ar'));
+ const cnt=r=>us.filter(u=>u.role===r).length;
+ $('#tabB').innerHTML=`<div class="top" style="margin-bottom:6px"><input id="uq" placeholder="🔍 بحث بالاسم أو اسم المستخدم أو الجوال" value="${esc(UQ)}" style="flex:1;min-width:200px"><button class="btn" id="nu">➕ مستخدم جديد</button></div>
+ <div class="chips"><button class="chip ${UR===''?'on':''}" data-r="">الكل (${us.length})</button>${ROLES.map(r=>`<button class="chip ${UR===r?'on':''}" data-r="${r}">${ROLE_AR[r]} (${cnt(r)})</button>`).join('')}<button class="chip ${UR==='off'?'on':''}" data-r="off">موقوف (${us.filter(u=>!u.active).length})</button></div>
+ <p class="hint">🔒 كلمات المرور محفوظة مشفّرة فلا يمكن عرضها لأحد، لكن يمكنك تعيين كلمة مرور جديدة لأي مستخدم في أي وقت وإرسالها له. الحسابات نفسها تُستخدم في البوابة و«متابعة الحلقات».</p>
+ <div id="ul"></div>`;
+ const draw=()=>{const q=UQ.trim().toLowerCase();const l=us.filter(u=>(UR===''||(UR==='off'?!u.active:u.role===UR))&&(!q||[u.name,u.username,u.phone].join(' ').toLowerCase().includes(q)));
+  $('#ul').innerHTML=l.map(u=>{const ov=Array.isArray(A.cfg.userApps[u.id]);return `<div class="row click" data-u="${esc(u.id)}"><div class="gr"><b>${esc(u.name)} ${!u.active?'<span class="role off">موقوف</span>':''}</b><small>${u.username?`👤 ${esc(u.username)}`:'<span class="warn-t">⚠️ بلا اسم مستخدم — لا يستطيع الدخول</span>'}${u.username&&!u.hasPass?' · <span class="warn-t">⚠️ بلا كلمة مرور</span>':''}${u.phone?` · 📱 ${esc(u.phone)}`:''}${ov?' · 🎯 صلاحيات خاصة':''}</small></div><span class="role ${esc(u.role)}">${ROLE_AR[u.role]||esc(u.role)}</span></div>`}).join('')||'<p class="muted center">لا توجد نتائج</p>';
+  $$('#ul [data-u]').forEach(r=>r.onclick=()=>userForm(A.users.find(u=>u.id===r.dataset.u)))};
+ draw();$('#uq').oninput=e=>{UQ=e.target.value;draw()};$$('.chip[data-r]').forEach(b=>b.onclick=()=>{UR=b.dataset.r;tUsers()});$('#nu').onclick=()=>userForm(null)}
+const genPw=()=>String(Math.floor(100000+Math.random()*900000));
+function credText(u,pw){return `السلام عليكم ورحمة الله\nأ. ${u.name}\nبيانات دخولك إلى ${(A.cfg.info||{}).title||'بوابة مجمع ابن تيمية القرآني'}:\nالرابط: ${PORTAL_URL}\nاسم المستخدم: ${u.username}\nكلمة المرور: ${pw}`}
+function userForm(u){const isNew=!u;u=u||{name:'',username:'',phone:'',role:'teacher',active:true};const me=SES.user.id===u.id;
+ const ov=Array.isArray(A.cfg.userApps[u.id]);let cur=appsOf(u);
+ const m=modal(`<h3>${isNew?'➕ مستخدم جديد':'✏️ '+esc(u.name)}</h3>
+ <div class="g2"><div><label>الاسم *</label><input id="fn" value="${esc(u.name)}"></div><div><label>الجوال</label><input id="fp" dir="ltr" value="${esc(u.phone)}" placeholder="05xxxxxxxx"></div>
+ <div><label>اسم المستخدم للدخول</label><input id="fu" dir="ltr" value="${esc(u.username)}" placeholder="مثل: ahmed أو رقم الجوال"></div>
+ <div><label>${isNew?'كلمة المرور':'كلمة مرور جديدة'} <button class="btn sm ghost" id="gp" type="button" style="padding:2px 8px">🎲 توليد</button></label><input id="fw" dir="ltr" type="text" placeholder="${isNew?'':'اتركها فارغة لعدم التغيير'}" autocomplete="off"></div></div>
+ <label>الدور</label><select id="fr" ${me?'disabled':''}>${ROLES.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${ROLE_AR[r]} — ${ROLE_D[r]}</option>`).join('')}</select>
+ <div class="sw"><label for="fa">الحساب مفعّل</label><input type="checkbox" id="fa" ${u.active!==false?'checked':''} ${me?'disabled':''}></div>
+ <div id="apz"></div>
+ <div class="mfoot"><button class="btn" id="ok">💾 حفظ</button>${!isNew&&!me?'<button class="btn red" id="del">🗑️ حذف</button>':''}<button class="btn ghost" id="cx">إغلاق</button></div><div id="credBox"></div>`);
+ let custom=ov;
+ const drawApps=()=>{const role=$('#fr',m).value;if(role==='admin'){$('#apz',m).innerHTML='<p class="hint">👑 المدير يرى كل التطبيقات ويملك الإعدادات.</p>';return}
+  const base=(A.cfg.roles[role]||[]);if(!custom)cur=base.slice();
+  $('#apz',m).innerHTML=`<label>التطبيقات التي يراها</label><div class="chips"><button type="button" class="chip ${!custom?'on':''}" data-c="0">حسب دور «${ROLE_AR[role]}»</button><button type="button" class="chip ${custom?'on':''}" data-c="1">🎯 تخصيص لهذا المستخدم</button></div>
+  <div class="checks">${A.cfg.items.map(a=>{const dis=!custom||(role==='staff'&&a.id==='halaqat');return `<label class="${dis?'dis':''}"><input type="checkbox" value="${esc(a.id)}" ${cur.includes(a.id)&&!(role==='staff'&&a.id==='halaqat')?'checked':''} ${dis?'disabled':''}> ${esc(a.e||'')} ${esc(a.n)}</label>`}).join('')}</div>
+  ${role==='staff'?'<p class="hint">الموظف لا يدخل «متابعة الحلقات» لأنها تعرض بيانات الطلاب وأولياء الأمور.</p>':''}`;
+  $$('[data-c]',m).forEach(b=>b.onclick=()=>{custom=b.dataset.c==='1';drawApps()});
+  $$('#apz input',m).forEach(i=>i.onchange=()=>{cur=$$('#apz input:checked',m).map(x=>x.value)})};
+ drawApps();$('#fr',m).onchange=()=>{if(!custom)cur=[];drawApps()};
+ $('#gp',m).onclick=()=>{$('#fw',m).value=genPw()};$('#cx',m).onclick=m.close;
+ $('#ok',m).onclick=async()=>{const b=$('#ok',m);const pw=$('#fw',m).value.trim();
+  const x={id:u.id,name:$('#fn',m).value.trim(),phone:$('#fp',m).value.trim(),username:$('#fu',m).value.trim(),password:pw,role:$('#fr',m).value,active:$('#fa',m).checked};
+  if(!x.name)return toast('اكتب الاسم');if(x.username&&isNew&&!pw)return toast('اكتب كلمة المرور أو اضغط 🎲 توليد');
+  if(x.role!=='admin')x.apps=custom?cur:null;
+  b.disabled=true;b.textContent='⏳ جارٍ الحفظ…';
+  try{const r=await api('portalUser',{user:x});if(!r.ok)throw new Error(r.error);
+   const i=A.users.findIndex(z=>z.id===r.user.id);if(i>=0)A.users[i]=r.user;else A.users.push(r.user);if(r.cfg)A.cfg=r.cfg;
+   toast('✔️ تم الحفظ');tUsers();
+   if(pw&&r.user.username){u=r.user;const t=credText(r.user,pw);const ph=String(r.user.phone||'').replace(/\D/g,'').replace(/^0/,'966');
+    $('#credBox',m).innerHTML=`<label>📨 أرسل بيانات الدخول للمستخدم</label><div class="cred">${esc(t)}</div><div class="mfoot"><button class="btn ghost" id="cp">📋 نسخ</button>${ph?`<a class="btn" style="background:#1fa855" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(t)}">💬 إرسال واتساب</a>`:''}</div><p class="hint">تظهر كلمة المرور الآن فقط — بعد الإغلاق لا يمكن عرضها.</p>`;
+    $('#cp',m).onclick=()=>copy(t);b.textContent='✔️ تم الحفظ';$('#fw',m).value=''}
+   else m.close()}
+  catch(e){toast('⚠️ '+e.message);b.disabled=false;b.textContent='💾 حفظ'}};
+ const d=$('#del',m);if(d)d.onclick=async()=>{if(!(await confirmBox(`حذف «${u.name}» نهائيًا؟ (لإيقافه مؤقتًا ألغِ «الحساب مفعّل» بدل الحذف)`)))return;
+  try{const r=await api('portalDelUser',{id:u.id});if(!r.ok)throw new Error(r.error);A.users=A.users.filter(z=>z.id!==u.id);delete A.cfg.userApps[u.id];m.close();toast('🗑️ حُذف');tUsers()}catch(e){toast('⚠️ '+e.message)}}}
+
+/* الصلاحيات */
+function tPerms(){const c=A.cfg,R=['supervisor','teacher','staff'];
+ const custom=A.users.filter(u=>Array.isArray(c.userApps[u.id])&&u.role!=='admin');
+ $('#tabB').innerHTML=`<p class="hint">ضع ✓ أمام كل تطبيق أو رابط ليظهر لأصحاب هذا الدور. المدير يرى كل شيء دائمًا. ويمكن تخصيص صلاحيات أي شخص بعينه من بطاقته في «المستخدمون».</p>
+ <div class="tblw"><table class="tbl"><tr><th>التطبيق / الرابط</th><th>👑 مدير</th>${R.map(r=>`<th>${ROLE_AR[r]}<br><small class="muted">${A.users.filter(u=>u.role===r).length} شخص</small></th>`).join('')}</tr>
+ ${c.items.map(a=>`<tr><td><span style="display:flex;gap:8px;align-items:center">${icon(a,'s')} <span>${esc(a.n)}${a.on===false?' <span class="role off">مخفي</span>':''}</span></span></td><td>✔️</td>${R.map(r=>{const dis=r==='staff'&&a.id==='halaqat';return `<td>${dis?'<span class="muted" title="الموظف لا يدخل متابعة الحلقات">—</span>':`<input type="checkbox" data-r="${r}" data-a="${esc(a.id)}" ${(c.roles[r]||[]).includes(a.id)?'checked':''}>`}</td>`}).join('')}</tr>`).join('')}</table></div>
+ <p class="hint">ℹ️ إزالة «متابعة الحلقات» من دور أو شخص تمنعه من دخولها فعلًا. أما باقي التطبيقات فلكلٍّ منها دخوله الخاص، والبوابة تتحكم في ظهورها فقط.</p>
+ <h3 class="sec-t">🎯 أشخاص لهم صلاحيات خاصة (${custom.length})</h3>
+ ${custom.map(u=>`<div class="row click" data-u="${esc(u.id)}"><div class="gr"><b>${esc(u.name)} <span class="role ${esc(u.role)}">${ROLE_AR[u.role]}</span></b><small>${appsOf(u).map(itemName).map(esc).join('، ')||'لا شيء'}</small></div><span class="muted">✏️</span></div>`).join('')||'<p class="muted">لا يوجد — الجميع حسب أدوارهم.</p>'}`;
+ $$('#tabB input[data-r]').forEach(i=>i.onchange=()=>{const l=c.roles[i.dataset.r]=c.roles[i.dataset.r]||[];const k=l.indexOf(i.dataset.a);if(i.checked&&k<0)l.push(i.dataset.a);if(!i.checked&&k>=0)l.splice(k,1);dirty()});
+ $$('#tabB [data-u]').forEach(r=>r.onclick=()=>{if(DIRTY)return toast('احفظ التغييرات أولًا');userForm(A.users.find(u=>u.id===r.dataset.u))})}
+
+/* التطبيقات والروابط والأقسام */
+function tItems(){const c=A.cfg;
+ $('#tabB').innerHTML=`<div class="acts" style="margin-bottom:10px"><button class="btn" data-add="apps">➕ تطبيق</button><button class="btn ghost" data-add="links">🔗 رابط</button><button class="btn ghost" data-add="files">📄 ملف أو نموذج</button><button class="btn ghost" id="secs">🗂️ الأقسام</button></div>
+ <p class="hint">أضف أي شيء يخص المجمع: تطبيق، موقع، نموذج Google، ملف على Drive، مجموعة واتساب، جدول… ثم حدّد من يراه. التطبيقات الخمسة الأساسية يمكن إخفاؤها ولا تُحذف.</p>
+ ${c.sections.map(s=>{const l=c.items.filter(a=>(a.sec||'apps')===s.id);return `<h3 class="sec-t">${esc(s.n)} <small class="muted">(${l.length})</small></h3>${l.map(a=>`<div class="row"><span style="opacity:${a.on===false?.4:1}">${icon(a,'s')}</span><div class="gr"><b>${esc(a.n)} ${a.on===false?'<span class="role off">مخفي</span>':''}</b><small>${esc(a.d||safeUrl(a.u))}</small></div>
+  <button class="btn sm ghost" data-up="${esc(a.id)}" title="أعلى">▲</button><button class="btn sm ghost" data-dn="${esc(a.id)}" title="أسفل">▼</button><button class="btn sm" data-ed="${esc(a.id)}">✏️</button></div>`).join('')||'<p class="muted small">فارغ</p>'}`}).join('')}`;
+ const mv=(id,d)=>{const i=c.items.findIndex(x=>x.id===id),sec=c.items[i].sec;let j=i+d;while(j>=0&&j<c.items.length&&c.items[j].sec!==sec)j+=d;if(j<0||j>=c.items.length)return;[c.items[i],c.items[j]]=[c.items[j],c.items[i]];dirty();tItems()};
+ $$('[data-up]').forEach(b=>b.onclick=()=>mv(b.dataset.up,-1));$$('[data-dn]').forEach(b=>b.onclick=()=>mv(b.dataset.dn,1));
+ $$('[data-ed]').forEach(b=>b.onclick=()=>itemForm(c.items.find(x=>x.id===b.dataset.ed)));
+ $$('[data-add]').forEach(b=>b.onclick=()=>itemForm(null,b.dataset.add));$('#secs').onclick=secForm}
+function itemForm(a,sec){const c=A.cfg,isNew=!a;a=a?Object.assign({},a):{id:rid('i'),n:'',d:'',e:sec==='links'?'🔗':sec==='files'?'📄':'🧩',img:'',c:'#0e6b5c',u:'',sec:c.sections.some(s=>s.id===sec)?sec:c.sections[0].id,on:true,tab:sec!=='apps'};
+ const who=ROLES.filter(r=>r==='admin'||(c.roles[r]||[]).includes(a.id)||(isNew&&r!=='staff'));
+ const m=modal(`<h3>${isNew?'➕ إضافة':'✏️ تعديل'}</h3>
+ <div class="g2"><div><label>الاسم *</label><input id="in" value="${esc(a.n)}"></div><div><label>القسم</label><select id="is">${c.sections.map(s=>`<option value="${esc(s.id)}" ${a.sec===s.id?'selected':''}>${esc(s.n)}</option>`).join('')}</select></div></div>
+ <label>الرابط *</label><input id="iu" dir="ltr" value="${esc(a.u)}" placeholder="https://…">
+ <label>وصف قصير</label><input id="id" value="${esc(a.d)}">
+ <div class="g2"><div><label>أيقونة (رمز تعبيري)</label><input id="ie" value="${esc(a.e)}" maxlength="8"></div><div><label>اللون</label><input id="ic" type="color" value="${esc(a.c||'#0e6b5c')}"></div></div>
+ ${SYS.includes(a.id)?'':`<label>أو صورة للأيقونة</label><div class="acts" style="align-items:center"><span id="iprev">${icon(a,'s')}</span><input type="file" id="if" accept="image/*" style="flex:1"><button class="btn sm ghost" id="irm" type="button">إزالة الصورة</button></div>`}
+ <div class="sw"><label for="io">ظاهر في البوابة</label><input type="checkbox" id="io" ${a.on!==false?'checked':''}></div>
+ <div class="sw"><label for="it">يفتح في نافذة جديدة</label><input type="checkbox" id="it" ${a.tab?'checked':''}></div>
+ <label>من يرى هذا؟</label><div class="checks">${ROLES.map(r=>{const dis=r==='admin'||(r==='staff'&&a.id==='halaqat');return `<label class="${dis?'dis':''}"><input type="checkbox" data-w="${r}" ${who.includes(r)&&!(r==='staff'&&a.id==='halaqat')?'checked':''} ${dis?'disabled':''}> ${ROLE_AR[r]}</label>`}).join('')}</div>
+ <div class="mfoot"><button class="btn" id="ok">✔️ تم</button>${!isNew&&!SYS.includes(a.id)?'<button class="btn red" id="del">🗑️ حذف</button>':''}<button class="btn ghost" id="cx">إلغاء</button></div>
+ <p class="hint">بعد «تم» اضغط «💾 حفظ» في الشريط السفلي.</p>`);
+ $('#cx',m).onclick=m.close;
+ const f=$('#if',m);if(f){f.onchange=async()=>{const file=f.files[0];if(!file)return;try{toast('⏳ جارٍ رفع الصورة…');const data=await shrink(file);const r=await api('upload',{data,mime:'image/png',name:'أيقونة '+($('#in',m).value||''),folder:'أيقونات البوابة'});if(!r.ok)throw new Error(r.error||'تعذر الرفع');a.img='https://drive.google.com/thumbnail?id='+r.id+'&sz=w256';$('#iprev',m).innerHTML=icon(a,'s');toast('✔️ رُفعت الصورة')}catch(e){toast('⚠️ '+e.message)}};
+  $('#irm',m).onclick=()=>{a.img='';$('#iprev',m).innerHTML=icon(Object.assign({},a,{e:$('#ie',m).value}),'s')}}
+ $('#ok',m).onclick=()=>{a.n=$('#in',m).value.trim();a.u=$('#iu',m).value.trim();if(!a.n)return toast('اكتب الاسم');if(!a.u)return toast('اكتب الرابط');
+  Object.assign(a,{sec:$('#is',m).value,d:$('#id',m).value.trim(),e:$('#ie',m).value.trim(),c:$('#ic',m).value,on:$('#io',m).checked,tab:$('#it',m).checked});
+  const i=c.items.findIndex(x=>x.id===a.id);if(i>=0)c.items[i]=a;else c.items.push(a);
+  $$('[data-w]',m).forEach(x=>{const r=x.dataset.w;if(r==='admin')return;const l=c.roles[r]=c.roles[r]||[];const k=l.indexOf(a.id);if(x.checked&&k<0)l.push(a.id);if(!x.checked&&k>=0)l.splice(k,1)});
+  m.close();dirty();tItems()};
+ const d=$('#del',m);if(d)d.onclick=async()=>{if(!(await confirmBox('حذف «'+a.n+'» من البوابة؟')))return;c.items=c.items.filter(x=>x.id!==a.id);ROLES.forEach(r=>{if(c.roles[r])c.roles[r]=c.roles[r].filter(x=>x!==a.id)});Object.keys(c.userApps).forEach(k=>c.userApps[k]=c.userApps[k].filter(x=>x!==a.id));m.close();dirty();tItems()}}
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const S=256,cv=document.createElement('canvas');cv.width=cv.height=S;const x=cv.getContext('2d');const k=Math.max(S/img.width,S/img.height),w=img.width*k,h=img.height*k;x.drawImage(img,(S-w)/2,(S-h)/2,w,h);res(cv.toDataURL('image/png').split(',')[1])};img.onerror=()=>rej(new Error('صورة غير صالحة'));img.src=URL.createObjectURL(file)})}
+function secForm(){const c=A.cfg;const m=modal(`<h3>🗂️ الأقسام</h3><p class="hint">الأقسام تجمع العناصر تحت عناوين في البوابة. لا يُحذف قسم فيه عناصر.</p><div id="sl"></div><button class="btn ghost" id="sa">➕ قسم جديد</button><div class="mfoot"><button class="btn" id="ok">✔️ تم</button></div>`);
+ const draw=()=>{$('#sl',m).innerHTML=c.sections.map((s,i)=>`<div class="row"><input value="${esc(s.n)}" data-i="${i}"><button class="btn sm ghost" data-u="${i}">▲</button><button class="btn sm red" data-x="${i}">🗑️</button></div>`).join('');
+  $$('[data-i]',m).forEach(x=>x.oninput=()=>{c.sections[x.dataset.i].n=x.value;dirty()});
+  $$('[data-u]',m).forEach(b=>b.onclick=()=>{const i=+b.dataset.u;if(i>0){[c.sections[i-1],c.sections[i]]=[c.sections[i],c.sections[i-1]];dirty();draw()}});
+  $$('[data-x]',m).forEach(b=>b.onclick=()=>{const s=c.sections[+b.dataset.x];if(c.items.some(a=>a.sec===s.id))return toast('انقل عناصر القسم أولًا');if(c.sections.length<2)return;c.sections.splice(+b.dataset.x,1);dirty();draw()})};
+ draw();$('#sa',m).onclick=()=>{c.sections.push({id:rid('s'),n:'قسم جديد'});dirty();draw()};$('#ok',m).onclick=()=>{m.close();tItems()}}
+
+/* الإعلانات */
+function tNews(){const c=A.cfg,today=new Date().toISOString().slice(0,10);
+ $('#tabB').innerHTML=`<div class="top"><p class="hint" style="margin:0">تظهر الإعلانات أعلى البوابة لمن تختارهم، وتختفي تلقائيًا بعد تاريخ الانتهاء.</p><button class="btn" id="na">➕ إعلان جديد</button></div>
+ ${c.news.slice().sort((a,b)=>(b.at||0)-(a.at||0)).map(n=>{const exp=n.until&&n.until<today;return `<div class="row click" data-n="${esc(n.id)}"><div class="gr"><b>${esc(n.t||'(بدون عنوان)')} ${n.on===false?'<span class="role off">موقوف</span>':''}${exp?'<span class="role off">منتهي</span>':''}</b><small>${LEVELS[n.lvl]||''} · ${(n.roles&&n.roles.length)?n.roles.map(r=>ROLE_AR[r]).join('، '):'للجميع'}${n.until?' · حتى '+esc(n.until):''}</small></div><span class="muted">✏️</span></div>`}).join('')||'<p class="muted center">لا توجد إعلانات</p>'}`;
+ $('#na').onclick=()=>newsForm(null);$$('[data-n]').forEach(r=>r.onclick=()=>newsForm(c.news.find(x=>x.id===r.dataset.n)))}
+function newsForm(n){const c=A.cfg,isNew=!n;n=n?Object.assign({},n):{id:rid('n'),t:'',b:'',lvl:'info',roles:[],until:'',on:true,at:Date.now()};
+ const m=modal(`<h3>📢 ${isNew?'إعلان جديد':'تعديل الإعلان'}</h3><label>العنوان</label><input id="nt" value="${esc(n.t)}"><label>النص</label><textarea id="nb">${esc(n.b)}</textarea>
+ <div class="g2"><div><label>النوع</label><select id="nl">${Object.entries(LEVELS).map(([k,v])=>`<option value="${k}" ${n.lvl===k?'selected':''}>${v}</option>`).join('')}</select></div><div><label>يظهر حتى تاريخ (اختياري)</label><input id="nu" type="date" value="${esc(n.until)}"></div></div>
+ <label>لمن؟ <small class="muted">(بدون اختيار = للجميع)</small></label><div class="checks">${ROLES.map(r=>`<label><input type="checkbox" data-r="${r}" ${(n.roles||[]).includes(r)?'checked':''}> ${ROLE_AR[r]}</label>`).join('')}</div>
+ <div class="sw"><label for="no">مفعّل</label><input type="checkbox" id="no" ${n.on!==false?'checked':''}></div>
+ <div class="mfoot"><button class="btn" id="ok">✔️ تم</button>${!isNew?'<button class="btn red" id="del">🗑️ حذف</button>':''}<button class="btn ghost" id="cx">إلغاء</button></div><p class="hint">بعد «تم» اضغط «💾 حفظ».</p>`);
+ $('#cx',m).onclick=m.close;
+ $('#ok',m).onclick=()=>{Object.assign(n,{t:$('#nt',m).value.trim(),b:$('#nb',m).value.trim(),lvl:$('#nl',m).value,until:$('#nu',m).value,on:$('#no',m).checked,roles:$$('[data-r]:checked',m).map(x=>x.dataset.r)});if(!n.t&&!n.b)return toast('اكتب العنوان أو النص');
+  const i=c.news.findIndex(x=>x.id===n.id);if(i>=0)c.news[i]=n;else c.news.push(n);m.close();dirty();tNews()};
+ const d=$('#del',m);if(d)d.onclick=()=>{c.news=c.news.filter(x=>x.id!==n.id);m.close();dirty();tNews()}}
+
+/* بيانات المجمع */
+function tInfo(){const i=A.cfg.info;const F=[['title','اسم البوابة'],['sub','العبارة تحت الاسم'],['footer','تذييل الصفحة'],['phone','هاتف المجمع'],['wa','واتساب المجمع'],['email','البريد الإلكتروني'],['map','رابط الموقع على الخريطة'],['hours','أوقات الدوام']];
+ $('#tabB').innerHTML=`<p class="hint">تظهر هذه البيانات في البوابة لكل من يدخلها.</p><div class="g2">${F.map(([k,l])=>`<div><label>${l}</label><input data-k="${k}" value="${esc(i[k])}" ${['phone','wa','email','map'].includes(k)?'dir="ltr"':''}></div>`).join('')}</div><label>نبذة عن المجمع</label><textarea data-k="about">${esc(i.about)}</textarea>`;
+ $$('#tabB [data-k]').forEach(x=>x.oninput=()=>{i[x.dataset.k]=x.value;dirty()})}
+
+window.addEventListener('beforeunload',e=>{if(DIRTY){e.preventDefault();e.returnValue=''}});
+if(SES&&SES.token)home();else login();
+</script>
+<!-- زر العين: يُظهر/يُخفي كلمة المرور في كل خانة كلمة مرور (بما فيها التي تظهر لاحقاً) -->
 <style id="pw-eye-css">
 .pw-eye-wrap{position:relative;display:inline-block;max-width:100%;vertical-align:middle}
 .pw-eye-wrap.pw-block{display:block;width:100%}
