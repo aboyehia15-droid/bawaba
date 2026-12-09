@@ -166,6 +166,7 @@ function userForm(u){const isNew=!u;u=u||{name:'',username:'',phone:'',role:'tea
  <label>الدور</label><select id="fr" ${me?'disabled':''}>${ROLES.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${ROLE_AR[r]} — ${ROLE_D[r]}</option>`).join('')}</select>
  <div class="sw"><label for="fa">الحساب مفعّل</label><input type="checkbox" id="fa" ${u.active!==false?'checked':''} ${me?'disabled':''}></div>
  <div id="apz"></div>
+ <div id="mgz"></div>
  <div class="mfoot"><button class="btn" id="ok">💾 حفظ</button>${!isNew&&!me?'<button class="btn red" id="del">🗑️ حذف</button>':''}<button class="btn ghost" id="cx">إغلاق</button></div><div id="credBox"></div>`);
  let custom=ov;
  const drawApps=()=>{const role=$('#fr',m).value;if(role==='admin'){$('#apz',m).innerHTML='<p class="hint">👑 المدير يرى كل التطبيقات ويملك الإعدادات.</p>';return}
@@ -175,12 +176,16 @@ function userForm(u){const isNew=!u;u=u||{name:'',username:'',phone:'',role:'tea
   ${role==='staff'?'<p class="hint">الموظف لا يدخل «متابعة الحلقات» لأنها تعرض بيانات الطلاب وأولياء الأمور.</p>':''}`;
   $$('[data-c]',m).forEach(b=>b.onclick=()=>{custom=b.dataset.c==='1';drawApps()});
   $$('#apz input',m).forEach(i=>i.onchange=()=>{cur=$$('#apz input:checked',m).map(x=>x.value)})};
- drawApps();$('#fr',m).onchange=()=>{if(!custom)cur=[];drawApps()};
+ const MG=[['rawda','🧸 روضة الدروس','حذف الكتب والدروس وإضافتها وتعديلها، والإعدادات']];
+ const mgOn=id=>((A.cfg.manage||{})[id]||[]).includes(u.id);
+ const drawMg=()=>{const role=$('#fr',m).value;$('#mgz',m).innerHTML=role==='admin'?'':`<label>🔐 صلاحية الحذف والتعديل داخل التطبيقات</label><div class="checks">${MG.map(([id,n,d])=>`<label><input type="checkbox" data-mg="${id}" ${mgOn(id)?'checked':''}> ${n} <span class="hint" style="display:inline">— ${d}</span></label>`).join('')}</div><p class="hint">بدون هذه الصلاحية يستعمل التطبيق للتعليم فقط ولا يحذف أو يعدّل شيئًا. المدير يملكها دائمًا.</p>`};
+ drawApps();drawMg();$('#fr',m).onchange=()=>{if(!custom)cur=[];drawApps();drawMg()};
  $('#gp',m).onclick=()=>{$('#fw',m).value=genPw()};$('#cx',m).onclick=m.close;
  $('#ok',m).onclick=async()=>{const b=$('#ok',m);const pw=$('#fw',m).value.trim();
   const x={id:u.id,name:$('#fn',m).value.trim(),phone:$('#fp',m).value.trim(),username:$('#fu',m).value.trim(),password:pw,role:$('#fr',m).value,active:$('#fa',m).checked};
   if(!x.name)return toast('اكتب الاسم');if(x.username&&isNew&&!pw)return toast('اكتب كلمة المرور أو اضغط 🎲 توليد');
   if(x.role!=='admin')x.apps=custom?cur:null;
+  x.manage=$$('[data-mg]:checked',m).map(i=>i.dataset.mg);
   b.disabled=true;b.textContent='⏳ جارٍ الحفظ…';
   try{const r=await api('portalUser',{user:x});if(!r.ok)throw new Error(r.error);
    const i=A.users.findIndex(z=>z.id===r.user.id);if(i>=0)A.users[i]=r.user;else A.users.push(r.user);if(r.cfg)A.cfg=r.cfg;
