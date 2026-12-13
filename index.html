@@ -64,6 +64,10 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:10px 0 24px}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17322c;color:#fff;padding:11px 18px;border-radius:12px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .muted{color:var(--mut)}.small{font-size:.88rem}.warn-t{color:#a15c00}
 .loading{color:var(--mut);text-align:center;padding:30px}
+.pwv{font-family:Consolas,"Courier New",monospace;letter-spacing:1px;background:#fff7d6;border-radius:6px;padding:1px 7px;color:#5a3d00;display:inline-block;direction:ltr}
+.crow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:11px 8px;border-bottom:1px solid var(--line)}.crow .gr{flex:1;min-width:190px}
+.crow .kv{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;font-size:.95rem}.crow .kv span{color:var(--mut)}
+.st{font-size:.8rem;border-radius:999px;padding:2px 9px;background:#eee;color:#666}.st.bad{background:#fdecea;color:var(--red)}
 </style></head><body>
 <header><div class="logos"><img src="logo_taalam.jpg" alt=""><img src="logo_ibn.jpg" alt=""></div><h1 id="ttl">بوابة مجمع ابن تيمية القرآني</h1><p id="sub">كل تطبيقات المجمع في مكان واحد</p></header>
 <main id="app"></main>
@@ -121,24 +125,24 @@ function drawHome(h){if(VIEW!=='home')return;applyInfo(h.info);const u=h.me||SES
  const secs=(h.sections||[]).slice();(h.items||[]).forEach(a=>{if(!secs.some(s=>s.id===a.sec))secs.push({id:a.sec,n:'أخرى'})});
  const blocks=secs.map(s=>{const l=(h.items||[]).filter(a=>(a.sec||'apps')===s.id);if(!l.length)return'';return `${secs.length>1?`<h3 class="sec-t">${esc(s.n)}</h3>`:''}<div class="grid">${l.map(a=>`<a class="app" href="${esc(safeUrl(a.u))}" ${a.tab?'target="_blank" rel="noopener"':''} style="--c:${esc(a.c||'#0e6b5c')}">${icon(a)}<b>${esc(a.n)}</b>${a.d?`<span>${esc(a.d)}</span>`:''}</a>`).join('')}</div>`}).join('');
  const i=h.info||{},inf=[i.phone&&`<a href="tel:${esc(i.phone)}">📞 ${esc(i.phone)}</a>`,i.wa&&`<a href="https://wa.me/${esc(String(i.wa).replace(/\D/g,'').replace(/^0/,'966'))}" target="_blank" rel="noopener">💬 واتساب: ${esc(i.wa)}</a>`,i.email&&`<a href="mailto:${esc(i.email)}">✉️ ${esc(i.email)}</a>`,i.map&&`<a href="${esc(safeUrl(i.map))}" target="_blank" rel="noopener">📍 موقع المجمع</a>`,i.hours&&`<div>🕘 ${esc(i.hours)}</div>`].filter(Boolean);
- $('#app').innerHTML=`<div id="homeV"><div class="card"><div class="top"><h2>مرحبًا ${esc(u.name)} <span class="role ${esc(u.role)}">${ROLE_AR[u.role]||esc(u.role)}</span></h2><div class="acts">${h.admin?'<button class="btn ghost" id="set">⚙️ الإعدادات</button>':''}<button class="btn ghost" id="out">🚪 خروج</button></div></div>
+ $('#app').innerHTML=`<div id="homeV"><div class="card"><div class="top"><h2>مرحبًا ${esc(u.name)} <span class="role ${esc(u.role)}">${ROLE_AR[u.role]||esc(u.role)}</span></h2><div class="acts">${h.admin?'<button class="btn ghost" id="set">⚙️ الإعدادات</button>':(h.creds?'<button class="btn ghost" id="set">🔑 بيانات الدخول</button>':'')}<button class="btn ghost" id="out">🚪 خروج</button></div></div>
  ${(h.news||[]).map(n=>`<div class="news ${esc(n.lvl)}">${n.t?`<b>📢 ${esc(n.t)}</b>`:''}${n.b?`<div>${esc(n.b)}</div>`:''}</div>`).join('')}
  ${blocks||(h.loading?'<p class="loading">⏳</p>':'<p>لا توجد تطبيقات متاحة لحسابك. راجع الإدارة.</p>')}</div>
  ${(i.about||inf.length)?`<div class="card">${i.about?`<h3 style="margin-top:0">عن المجمع</h3><p style="white-space:pre-wrap;line-height:1.8">${esc(i.about)}</p>`:''}${inf.length?`<div class="info">${inf.join('')}</div>`:''}</div>`:''}</div>`;
- $('#out').onclick=()=>{SES=null;save();login()};const st=$('#set');if(st)st.onclick=()=>settings()}
+ $('#out').onclick=()=>{SES=null;save();login()};const st=$('#set');if(st)st.onclick=()=>{if(!h.admin)TAB='creds';settings()}}
 
 /* ——— الإعدادات (للمدير) ——— */
 let A=null,TAB='users',DIRTY=false,UQ='',UR='';
 async function settings(){VIEW='set';$('#app').innerHTML='<div class="card" id="setV"><p class="loading">⏳ جارٍ تحميل الإعدادات…</p></div>';
- try{const r=await api('portalAdmin');if(!r.ok)throw new Error(r.error);A=r;DIRTY=false;drawSet()}catch(e){$('#setV').innerHTML=`<p class="err" style="display:block">⚠️ ${esc(e.message)}</p><button class="btn ghost" onclick="home()">رجوع</button>`}}
-const TABS=[['users','👥 المستخدمون'],['perms','🔐 الصلاحيات'],['items','🧩 التطبيقات والروابط'],['news','📢 الإعلانات'],['info','🏫 بيانات المجمع']];
-function drawSet(){const c=A.cfg;$('#app').innerHTML=`<div class="card" id="setV"><div class="top"><h2>⚙️ إعدادات البوابة</h2><button class="btn ghost" id="back">→ رجوع للبوابة</button></div>
- <div class="tabs">${TABS.map(([k,n])=>`<button class="tab ${TAB===k?'on':''}" data-t="${k}">${n}</button>`).join('')}</div><div id="tabB"></div>
+ try{const r=await api('portalAdmin');if(!r.ok)throw new Error(r.error);A=r;if(A.limited)TAB='creds';DIRTY=false;drawSet()}catch(e){$('#setV').innerHTML=`<p class="err" style="display:block">⚠️ ${esc(e.message)}</p><button class="btn ghost" onclick="home()">رجوع</button>`}}
+const TABS=[['users','👥 المستخدمون'],['creds','🔑 بيانات الدخول'],['perms','🔐 الصلاحيات'],['items','🧩 التطبيقات والروابط'],['news','📢 الإعلانات'],['info','🏫 بيانات المجمع']];
+function drawSet(){const c=A.cfg;$('#app').innerHTML=`<div class="card" id="setV"><div class="top"><h2>${A.limited?'🔑 بيانات الدخول':'⚙️ إعدادات البوابة'}</h2><button class="btn ghost" id="back">→ رجوع للبوابة</button></div>
+ <div class="tabs">${TABS.filter(([k])=>!A.limited||k==='creds').map(([k,n])=>`<button class="tab ${TAB===k?'on':''}" data-t="${k}">${n}</button>`).join('')}</div><div id="tabB"></div>
  <div class="savebar ${DIRTY?'show':''}" id="sb"><span>لديك تغييرات غير محفوظة</span><span class="acts"><button class="btn sm" id="sv">💾 حفظ</button><button class="btn sm ghost" id="undo">تراجع</button></span></div></div>`;
  $$('.tab').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;drawSet()});
  $('#back').onclick=async()=>{if(DIRTY&&!(await confirmBox('توجد تغييرات غير محفوظة. الخروج بدون حفظ؟')))return;DIRTY=false;home()};
  $('#sv').onclick=saveCfg;$('#undo').onclick=settings;
- ({users:tUsers,perms:tPerms,items:tItems,news:tNews,info:tInfo})[TAB]()}
+ ({users:tUsers,creds:tCreds,perms:tPerms,items:tItems,news:tNews,info:tInfo})[TAB]()}
 function dirty(){DIRTY=true;const b=$('#sb');if(b)b.classList.add('show')}
 async function saveCfg(){const b=$('#sv');b.disabled=true;b.textContent='⏳';try{const r=await api('portalSave',{cfg:A.cfg});if(!r.ok)throw new Error(r.error);A.cfg=r.cfg;DIRTY=false;toast('✔️ تم الحفظ');localStorage.removeItem(LSH);drawSet()}catch(e){toast('⚠️ '+e.message);b.disabled=false;b.textContent='💾 حفظ'}}
 const appsOf=u=>{const c=A.cfg;if(u.role==='admin')return c.items.map(x=>x.id);const ov=c.userApps[u.id];return (Array.isArray(ov)?ov:(c.roles[u.role]||[])).filter(id=>!(u.role==='staff'&&id==='halaqat'))};
@@ -149,10 +153,10 @@ function tUsers(){const us=A.users.slice().sort((a,b)=>ROLES.indexOf(a.role)-ROL
  const cnt=r=>us.filter(u=>u.role===r).length;
  $('#tabB').innerHTML=`<div class="top" style="margin-bottom:6px"><input id="uq" placeholder="🔍 بحث بالاسم أو اسم المستخدم أو الجوال" value="${esc(UQ)}" style="flex:1;min-width:200px"><button class="btn" id="nu">➕ مستخدم جديد</button></div>
  <div class="chips"><button class="chip ${UR===''?'on':''}" data-r="">الكل (${us.length})</button>${ROLES.map(r=>`<button class="chip ${UR===r?'on':''}" data-r="${r}">${ROLE_AR[r]} (${cnt(r)})</button>`).join('')}<button class="chip ${UR==='off'?'on':''}" data-r="off">موقوف (${us.filter(u=>!u.active).length})</button></div>
- <p class="hint">🔒 كلمات المرور محفوظة مشفّرة فلا يمكن عرضها لأحد، لكن يمكنك تعيين كلمة مرور جديدة لأي مستخدم في أي وقت وإرسالها له. الحسابات نفسها تُستخدم في البوابة و«متابعة الحلقات».</p>
+ <p class="hint">🔑 تظهر كلمة المرور لك أنت فقط (المدير). كلمة المرور القديمة تظهر بعد أول دخول لصاحبها، أو عيّن له كلمة جديدة الآن. لبيانات كل التطبيقات افتح تبويب «🔑 بيانات الدخول».</p>
  <div id="ul"></div>`;
  const draw=()=>{const q=UQ.trim().toLowerCase();const l=us.filter(u=>(UR===''||(UR==='off'?!u.active:u.role===UR))&&(!q||[u.name,u.username,u.phone].join(' ').toLowerCase().includes(q)));
-  $('#ul').innerHTML=l.map(u=>{const ov=Array.isArray(A.cfg.userApps[u.id]);return `<div class="row click" data-u="${esc(u.id)}"><div class="gr"><b>${esc(u.name)} ${!u.active?'<span class="role off">موقوف</span>':''}</b><small>${u.username?`👤 ${esc(u.username)}`:'<span class="warn-t">⚠️ بلا اسم مستخدم — لا يستطيع الدخول</span>'}${u.username&&!u.hasPass?' · <span class="warn-t">⚠️ بلا كلمة مرور</span>':''}${u.phone?` · 📱 ${esc(u.phone)}`:''}${ov?' · 🎯 صلاحيات خاصة':''}</small></div><span class="role ${esc(u.role)}">${ROLE_AR[u.role]||esc(u.role)}</span></div>`}).join('')||'<p class="muted center">لا توجد نتائج</p>';
+  $('#ul').innerHTML=l.map(u=>{const ov=Array.isArray(A.cfg.userApps[u.id]);return `<div class="row click" data-u="${esc(u.id)}"><div class="gr"><b>${esc(u.name)} ${!u.active?'<span class="role off">موقوف</span>':''}</b><small>${u.username?`👤 ${esc(u.username)}`:'<span class="warn-t">⚠️ بلا اسم مستخدم — لا يستطيع الدخول</span>'}${u.username&&!u.hasPass?' · <span class="warn-t">⚠️ بلا كلمة مرور</span>':''}${u.pw?` · 🔑 <b class="pwv">${esc(u.pw)}</b>`:(u.username&&u.hasPass?' · <span class="muted">🔑 تظهر بعد أول دخول</span>':'')}${u.phone?` · 📱 ${esc(u.phone)}`:''}${ov?' · 🎯 صلاحيات خاصة':''}</small></div><span class="role ${esc(u.role)}">${ROLE_AR[u.role]||esc(u.role)}</span></div>`}).join('')||'<p class="muted center">لا توجد نتائج</p>';
   $$('#ul [data-u]').forEach(r=>r.onclick=()=>userForm(A.users.find(u=>u.id===r.dataset.u)))};
  draw();$('#uq').oninput=e=>{UQ=e.target.value;draw()};$$('.chip[data-r]').forEach(b=>b.onclick=()=>{UR=b.dataset.r;tUsers()});$('#nu').onclick=()=>userForm(null)}
 const genPw=()=>String(Math.floor(100000+Math.random()*900000));
@@ -165,11 +169,12 @@ function userForm(u){const isNew=!u;u=u||{name:'',username:'',phone:'',role:'tea
  <div><label>${isNew?'كلمة المرور':'كلمة مرور جديدة'} <button class="btn sm ghost" id="gp" type="button" style="padding:2px 8px">🎲 توليد</button></label><input id="fw" dir="ltr" type="text" placeholder="${isNew?'':'اتركها فارغة لعدم التغيير'}" autocomplete="off"></div></div>
  <label>الدور</label><select id="fr" ${me?'disabled':''}>${ROLES.map(r=>`<option value="${r}" ${u.role===r?'selected':''}>${ROLE_AR[r]} — ${ROLE_D[r]}</option>`).join('')}</select>
  <div class="sw"><label for="fa">الحساب مفعّل</label><input type="checkbox" id="fa" ${u.active!==false?'checked':''} ${me?'disabled':''}></div>
+ <div class="sw" id="fcw"><label for="fc">🔑 يطّلع على بيانات الدخول ويغيّرها للجميع <small class="muted">(عدا حسابات المدير)</small></label><input type="checkbox" id="fc" ${(A.cfg.credMgr||[]).includes(u.id)?'checked':''}></div>
  <div id="apz"></div>
  <div id="mgz"></div>
  <div class="mfoot"><button class="btn" id="ok">💾 حفظ</button>${!isNew&&!me?'<button class="btn red" id="del">🗑️ حذف</button>':''}<button class="btn ghost" id="cx">إغلاق</button></div><div id="credBox"></div>`);
  let custom=ov;
- const drawApps=()=>{const role=$('#fr',m).value;if(role==='admin'){$('#apz',m).innerHTML='<p class="hint">👑 المدير يرى كل التطبيقات ويملك الإعدادات.</p>';return}
+ const drawApps=()=>{const role=$('#fr',m).value;$('#fcw',m).style.display=role==='admin'?'none':'';if(role==='admin'){$('#apz',m).innerHTML='<p class="hint">👑 المدير يرى كل التطبيقات ويملك الإعدادات.</p>';return}
   const base=(A.cfg.roles[role]||[]);if(!custom)cur=base.slice();
   $('#apz',m).innerHTML=`<label>التطبيقات التي يراها</label><div class="chips"><button type="button" class="chip ${!custom?'on':''}" data-c="0">حسب دور «${ROLE_AR[role]}»</button><button type="button" class="chip ${custom?'on':''}" data-c="1">🎯 تخصيص لهذا المستخدم</button></div>
   <div class="checks">${A.cfg.items.map(a=>{const dis=!custom||(role==='staff'&&a.id==='halaqat');return `<label class="${dis?'dis':''}"><input type="checkbox" value="${esc(a.id)}" ${cur.includes(a.id)&&!(role==='staff'&&a.id==='halaqat')?'checked':''} ${dis?'disabled':''}> ${esc(a.e||'')} ${esc(a.n)}</label>`}).join('')}</div>
@@ -185,6 +190,7 @@ function userForm(u){const isNew=!u;u=u||{name:'',username:'',phone:'',role:'tea
   const x={id:u.id,name:$('#fn',m).value.trim(),phone:$('#fp',m).value.trim(),username:$('#fu',m).value.trim(),password:pw,role:$('#fr',m).value,active:$('#fa',m).checked};
   if(!x.name)return toast('اكتب الاسم');if(x.username&&isNew&&!pw)return toast('اكتب كلمة المرور أو اضغط 🎲 توليد');
   if(x.role!=='admin')x.apps=custom?cur:null;
+  x.credMgr=x.role!=='admin'&&$('#fc',m).checked;
   x.manage=$$('[data-mg]:checked',m).map(i=>i.dataset.mg);
   b.disabled=true;b.textContent='⏳ جارٍ الحفظ…';
   try{const r=await api('portalUser',{user:x});if(!r.ok)throw new Error(r.error);
@@ -197,6 +203,55 @@ function userForm(u){const isNew=!u;u=u||{name:'',username:'',phone:'',role:'tea
   catch(e){toast('⚠️ '+e.message);b.disabled=false;b.textContent='💾 حفظ'}};
  const d=$('#del',m);if(d)d.onclick=async()=>{if(!(await confirmBox(`حذف «${u.name}» نهائيًا؟ (لإيقافه مؤقتًا ألغِ «الحساب مفعّل» بدل الحذف)`)))return;
   try{const r=await api('portalDelUser',{id:u.id});if(!r.ok)throw new Error(r.error);A.users=A.users.filter(z=>z.id!==u.id);delete A.cfg.userApps[u.id];m.close();toast('🗑️ حُذف');tUsers()}catch(e){toast('⚠️ '+e.message)}}}
+
+/* بيانات الدخول لكل التطبيقات */
+const VAPP={halaqat:{n:'البوابة والحلقات والروضة',e:'🏠',u:'',lg:'اسم المستخدم',pw:'كلمة المرور'},hodoor:{n:'الحضور والانصراف',e:'🕒',u:'https://hodoor-ibntaymiyah.pages.dev/',lg:'الاسم',pw:'الرمز'},masrofat:{n:'المصروفات',e:'💰',u:'https://masrofat-ibntaymiyah.pages.dev/',lg:'اسم المستخدم',pw:'كلمة المرور'},ishraf:{n:'المتابعة الإشرافية',e:'📋',u:'https://ibntymyah-ishraf.pages.dev/',lg:'اسم الدخول',pw:'رمز الدخول'}};
+const VST={hidden:'مخفية (حساب إدارة)',unknown:'تظهر بعد أول دخول له',changed:'غيّرها بعد آخر تسجيل — تظهر عند دخوله القادم',nopass:'بلا كلمة مرور',nologin:'بلا اسم مستخدم'};
+let VQ='',VA='',VHIDE=false;
+function vText(x){const a=VAPP[x.app]||{},url=a.u||PORTAL_URL;return `السلام عليكم ورحمة الله\nأ. ${x.name}\nبيانات دخولك إلى «${x.app==='halaqat'?((A.cfg.info||{}).title||'بوابة مجمع ابن تيمية القرآني'):a.n}»:\nالرابط: ${url}\n${a.lg}: ${x.login||x.name}\n${a.pw}: ${x.pw}`}
+async function tCreds(force){if(!A.vault||force){$('#tabB').innerHTML='<p class="loading">⏳ جارٍ جلب بيانات الدخول…</p>';try{const r=await api('portalVault');if(!r.ok)throw new Error(r.error);A.vault=r.list}catch(e){$('#tabB').innerHTML=`<p class="err" style="display:block">⚠️ ${esc(e.message)}</p>`;return}}
+ const L=A.vault,cnt=k=>L.filter(x=>x.app===k).length,miss=L.filter(x=>x.app==='halaqat'&&x.active!==false&&(x.state==='unknown'||x.state==='changed'||x.state==='nopass'));
+ $('#tabB').innerHTML=`<p class="hint">🔒 هذه الصفحة للمدير ولمن يعطيه المدير صلاحية «بيانات الدخول» فقط (وكلمات حسابات الإدارة لا تظهر إلا للمدير). تُسجَّل كلمة المرور أو الرمز تلقائيًا عند <b>أول دخول ناجح</b> لصاحبها بعد هذا التحديث، أو عند تعيينها من الإدارة. من لم تظهر كلمته بعد يمكنك أن تعيّن له كلمة جديدة بضغطة 🎲 وترسلها له.</p>
+ <div class="top" style="margin-bottom:4px"><input id="vq" placeholder="🔍 بحث بالاسم أو اسم الدخول" value="${esc(VQ)}" style="flex:1;min-width:200px"><span class="acts"><button class="btn ghost" id="vh">${VHIDE?'👁️ إظهار':'🙈 إخفاء'} الكلمات</button><button class="btn ghost" id="vp">🖨️ طباعة</button><button class="btn ghost" id="vr">🔄 تحديث</button></span></div>
+ <div class="chips"><button class="chip ${VA===''?'on':''}" data-a="">الكل (${L.length})</button>${Object.keys(VAPP).map(k=>`<button class="chip ${VA===k?'on':''}" data-a="${k}">${VAPP[k].e} ${VAPP[k].n} (${cnt(k)})</button>`).join('')}</div>
+ ${miss.length&&(VA===''||VA==='halaqat')?`<div class="news warn"><b>${miss.length} حساب في البوابة كلمته غير ظاهرة بعد</b><div>ستظهر تلقائيًا حين يدخل كلٌّ منهم، أو عيّن لهم كلمات جديدة الآن (تتغيّر كلمتهم القديمة).</div><button class="btn sm" id="vall" style="margin-top:8px">🎲 تعيين كلمات جديدة لهم جميعًا</button></div>`:''}
+ <div id="vl"></div>`;
+ const draw=()=>{const q=VQ.trim().toLowerCase();const l=L.filter(x=>(!VA||x.app===VA)&&(!q||[x.name,x.login,x.phone].join(' ').toLowerCase().includes(q))).sort((a,b)=>Object.keys(VAPP).indexOf(a.app)-Object.keys(VAPP).indexOf(b.app)||String(a.name).localeCompare(String(b.name),'ar'));
+  let last='';$('#vl').innerHTML=l.map(x=>{const a=VAPP[x.app]||{n:x.app,e:'🔗'};const head=(!VA&&x.app!==last)?`<h3 class="sec-t">${a.e} ${esc(a.n)}</h3>`:'';last=x.app;
+   const rl=x.app==='halaqat'?(ROLE_AR[x.role]||x.role):x.role;
+   return head+`<div class="crow" data-k="${esc(x.key)}"><div class="gr"><b>${esc(x.name||'(بدون اسم)')}</b> ${rl?`<span class="role ${x.app==='halaqat'?esc(x.role):''}">${esc(rl)}</span>`:''} ${x.active===false?'<span class="role off">موقوف</span>':''}
+    <div class="kv"><div><span>${a.lg}:</span> ${x.login?`<b class="pwv">${esc(x.login)}</b>`:'—'}</div><div><span>${a.pw}:</span> ${x.pw?`<b class="pwv">${VHIDE?'••••':esc(x.pw)}</b>`:`<span class="st ${x.state==='changed'||x.state==='nologin'?'bad':''}">${VST[x.state]||'غير معروفة'}</span>`}</div></div></div>
+    <span class="acts">${x.pw?`<button class="btn sm ghost" data-c="${esc(x.key)}" title="نسخ رسالة بيانات الدخول">📋</button>`:''}${x.pw&&x.phone?`<a class="btn sm" style="background:#1fa855" target="_blank" rel="noopener" href="https://wa.me/${String(x.phone).replace(/\D/g,'').replace(/^0/,'966')}?text=${encodeURIComponent(vText(x))}" title="إرسال واتساب">💬</a>`:''}
+    ${x.app==='halaqat'?(x.state==='hidden'?'':`<button class="btn sm" data-e="${esc(x.uid)}" title="تغيير اسم المستخدم وكلمة المرور">✏️ تغيير</button>`):`<a class="btn sm ghost" href="${esc(a.u)}" target="_blank" rel="noopener" title="التغيير يتم من داخل التطبيق: الإعدادات ← المستخدمون">↗️ تغيير</a><button class="btn sm red" data-d="${esc(x.key)}" title="حذف من الدفتر">🗑️</button>`}</span></div>`}).join('')||'<p class="muted center">لا توجد بيانات بعد</p>';
+  $$('#vl [data-c]').forEach(b=>b.onclick=()=>copy(vText(L.find(x=>x.key===b.dataset.c))));
+  $$('#vl [data-e]').forEach(b=>b.onclick=()=>loginForm(L.find(z=>z.uid===b.dataset.e&&z.app==='halaqat'),draw));
+  $$('#vl [data-g]').forEach(b=>b.onclick=async()=>{const x=L.find(z=>z.uid===b.dataset.g&&z.app==='halaqat');if(x.pw&&!(await confirmBox(`تعيين كلمة مرور جديدة لـ «${x.name}»؟ ستتوقف كلمته الحالية.`)))return;b.disabled=true;
+   try{await setPw(x,genPw());draw();toast('✔️ تم — انسخ الرسالة وأرسلها له')}catch(e){toast('⚠️ '+e.message);b.disabled=false}});
+  $$('#vl [data-d]').forEach(b=>b.onclick=async()=>{if(!(await confirmBox('حذف هذا السطر من الدفتر؟ (لا يحذف الحساب من تطبيقه)')))return;try{const r=await api('portalVaultDel',{key:b.dataset.d});if(!r.ok)throw new Error(r.error);A.vault=A.vault.filter(x=>x.key!==b.dataset.d);tCreds()}catch(e){toast('⚠️ '+e.message)}})};
+ draw();$('#vq').oninput=e=>{VQ=e.target.value;draw()};$$('#tabB .chip[data-a]').forEach(b=>b.onclick=()=>{VA=b.dataset.a;tCreds()});
+ $('#vh').onclick=()=>{VHIDE=!VHIDE;tCreds()};$('#vr').onclick=()=>tCreds(true);$('#vp').onclick=()=>printCreds(L.filter(x=>!VA||x.app===VA));
+ const va=$('#vall');if(va)va.onclick=async()=>{if(!(await confirmBox(`سيتم تعيين كلمات مرور جديدة لـ ${miss.length} شخص، وتتوقف كلماتهم القديمة. بعدها أرسل لكل واحد رسالته. متابعة؟`)))return;va.disabled=true;let n=0;
+  for(const x of miss){if(x.state==='nologin'||x.state==='hidden')continue;va.textContent=`⏳ ${++n} / ${miss.length}`;try{await setPw(x,genPw())}catch(e){toast('⚠️ '+x.name+': '+e.message)}}toast('✔️ تم');tCreds()}}
+/* تغيير اسم المستخدم وكلمة المرور بسرعة ثم إرسالها */
+function loginForm(x,after){const m=modal(`<h3>🔑 بيانات دخول ${esc(x.name)}</h3><p class="hint">تُستخدم في البوابة و«متابعة الحلقات» و«روضة الدروس».</p>
+ <label>اسم المستخدم</label><input id="lu" dir="ltr" value="${esc(x.login)}" placeholder="مثل: ahmed أو رقم الجوال">
+ <label>كلمة مرور جديدة <button class="btn sm ghost" id="lg" type="button" style="padding:2px 8px">🎲 توليد</button></label><input id="lw" dir="ltr" autocomplete="off" placeholder="${x.pw?'اتركها فارغة لإبقاء: '+esc(x.pw):''}">
+ <div class="mfoot"><button class="btn" id="ok">💾 حفظ</button><button class="btn ghost" id="cx">إغلاق</button></div><div id="lo"></div>`);
+ $('#lg',m).onclick=()=>{$('#lw',m).value=genPw()};$('#cx',m).onclick=m.close;
+ $('#ok',m).onclick=async()=>{const b=$('#ok',m),un=$('#lu',m).value.trim(),pw=$('#lw',m).value.trim();if(!un)return toast('اكتب اسم المستخدم');
+  const u=A.users.find(z=>z.id===x.uid);if(!u)return toast('المستخدم غير موجود');if(!pw&&!u.hasPass)return toast('اكتب كلمة المرور أو اضغط 🎲');
+  b.disabled=true;b.textContent='⏳';
+  try{const r=await api('portalUser',{user:A.limited?{id:u.id,username:un,password:pw}:{id:u.id,name:u.name,phone:u.phone,username:un,role:u.role,active:u.active,password:pw}});if(!r.ok)throw new Error(r.error);
+   Object.assign(u,r.user);if(pw)u.pw=pw;Object.assign(x,{login:un},pw?{pw,state:'ok',at:Date.now()}:{});if(after)after();toast('✔️ تم الحفظ');
+   const t=vText(x),ph=String(u.phone||'').replace(/\D/g,'').replace(/^0/,'966');
+   if(x.pw){$('#lo',m).innerHTML=`<label>📨 أرسل البيانات له</label><div class="cred">${esc(t)}</div><div class="mfoot"><button class="btn ghost" id="lc">📋 نسخ</button>${ph?`<a class="btn" style="background:#1fa855" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(t)}">💬 واتساب</a>`:''}</div>`;$('#lc',m).onclick=()=>copy(t)}
+   b.textContent='✔️ تم';}catch(e){toast('⚠️ '+e.message);b.disabled=false;b.textContent='💾 حفظ'}}}
+async function setPw(x,pw){const u=A.users.find(z=>z.id===x.uid);if(!u)throw new Error('المستخدم غير موجود');
+ const r=await api('portalUser',{user:A.limited?{id:u.id,password:pw}:{id:u.id,name:u.name,phone:u.phone,username:u.username,role:u.role,active:u.active,password:pw}});if(!r.ok)throw new Error(r.error);
+ Object.assign(u,r.user,{pw,hasPass:true});Object.assign(x,{pw,state:'ok',at:Date.now()})}
+function printCreds(l){const w=window.open('','_blank');if(!w)return toast('اسمح بالنوافذ المنبثقة للطباعة');
+ const rows=l.slice().sort((a,b)=>Object.keys(VAPP).indexOf(a.app)-Object.keys(VAPP).indexOf(b.app)||String(a.name).localeCompare(String(b.name),'ar')).map(x=>`<tr><td>${esc((VAPP[x.app]||{}).n||x.app)}</td><td>${esc(x.name)}</td><td dir="ltr">${esc(x.login||'')}</td><td dir="ltr"><b>${esc(x.pw||'—')}</b></td></tr>`).join('');
+ w.document.write(`<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>بيانات الدخول — سري</title><style>body{font-family:Tahoma,sans-serif;padding:20px}h2{margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border:1px solid #999;padding:7px 9px;text-align:right}th{background:#e7f1ee}p{color:#a00}</style></head><body><h2>بيانات الدخول لتطبيقات مجمع ابن تيمية</h2><p>سري — للإدارة فقط · ${new Date().toLocaleDateString('ar-SA')}</p><table><tr><th>التطبيق</th><th>الاسم</th><th>اسم الدخول</th><th>كلمة المرور / الرمز</th></tr>${rows}</table><script>print()<\/script></body></html>`);w.document.close()}
 
 /* الصلاحيات */
 function tPerms(){const c=A.cfg,R=['supervisor','teacher','staff'];
