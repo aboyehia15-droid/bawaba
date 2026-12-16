@@ -76,6 +76,7 @@ footer{text-align:center;color:var(--mut);font-size:.85rem;padding:10px 0 24px}
 const SERVER='https://script.google.com/macros/s/AKfycby9ujTIa9kMjLLriNtv336TgpKCy1QCDpqsH1-YN9anMq2rZdQFLrgHSKABIv8Ltxv1Ug/exec';
 const PORTAL_URL='https://ibntaymiyah.pages.dev/';
 const SYS=['halaqat','hodoor','ishraf','masrofat','rawda'];
+const SSO_APPS=['halaqat','hodoor','ishraf','masrofat']; // تطبيقات تفتح مباشرة دون إعادة الدخول
 // احتياطي قبل أول اتصال بالخادم
 const FALLBACK=[
  {id:'halaqat',n:'متابعة الحلقات',d:'الطلاب والحلقات والحفظ والنورانية وأولياء الأمور',e:'📗',c:'#0e6b5c',u:'https://halaqat-ibntaymiyah.pages.dev/',sec:'apps'},
@@ -123,12 +124,16 @@ function home(){VIEW='home';const h=getH();if(h)drawHome(h);else{const u=SES.use
  api('portalHome').then(r=>{if(r.ok){putH(r);if(VIEW==='home'&&!$('.mask'))drawHome(r)}}).catch(()=>{})}
 function drawHome(h){if(VIEW!=='home')return;applyInfo(h.info);const u=h.me||SES.user;
  const secs=(h.sections||[]).slice();(h.items||[]).forEach(a=>{if(!secs.some(s=>s.id===a.sec))secs.push({id:a.sec,n:'أخرى'})});
- const blocks=secs.map(s=>{const l=(h.items||[]).filter(a=>(a.sec||'apps')===s.id);if(!l.length)return'';return `${secs.length>1?`<h3 class="sec-t">${esc(s.n)}</h3>`:''}<div class="grid">${l.map(a=>`<a class="app" href="${esc(safeUrl(a.u))}" ${a.tab?'target="_blank" rel="noopener"':''} style="--c:${esc(a.c||'#0e6b5c')}">${icon(a)}<b>${esc(a.n)}</b>${a.d?`<span>${esc(a.d)}</span>`:''}</a>`).join('')}</div>`}).join('');
+ const blocks=secs.map(s=>{const l=(h.items||[]).filter(a=>(a.sec||'apps')===s.id);if(!l.length)return'';return `${secs.length>1?`<h3 class="sec-t">${esc(s.n)}</h3>`:''}<div class="grid">${l.map(a=>`<a class="app" data-id="${esc(a.id)}" href="${esc(safeUrl(a.u))}" ${a.tab?'target="_blank" rel="noopener"':''} style="--c:${esc(a.c||'#0e6b5c')}">${icon(a)}<b>${esc(a.n)}</b>${a.d?`<span>${esc(a.d)}</span>`:''}</a>`).join('')}</div>`}).join('');
  const i=h.info||{},inf=[i.phone&&`<a href="tel:${esc(i.phone)}">📞 ${esc(i.phone)}</a>`,i.wa&&`<a href="https://wa.me/${esc(String(i.wa).replace(/\D/g,'').replace(/^0/,'966'))}" target="_blank" rel="noopener">💬 واتساب: ${esc(i.wa)}</a>`,i.email&&`<a href="mailto:${esc(i.email)}">✉️ ${esc(i.email)}</a>`,i.map&&`<a href="${esc(safeUrl(i.map))}" target="_blank" rel="noopener">📍 موقع المجمع</a>`,i.hours&&`<div>🕘 ${esc(i.hours)}</div>`].filter(Boolean);
  $('#app').innerHTML=`<div id="homeV"><div class="card"><div class="top"><h2>مرحبًا منسوبي مجمع ابن تيمية</h2><div class="acts">${h.admin?'<button class="btn ghost" id="set">⚙️ الإعدادات</button>':(h.creds?'<button class="btn ghost" id="set">🔑 بيانات الدخول</button>':'')}<button class="btn ghost" id="out">🚪 خروج</button></div></div>
  ${(h.news||[]).map(n=>`<div class="news ${esc(n.lvl)}">${n.t?`<b>📢 ${esc(n.t)}</b>`:''}${n.b?`<div>${esc(n.b)}</div>`:''}</div>`).join('')}
  ${blocks||(h.loading?'<p class="loading">⏳</p>':'<p>لا توجد تطبيقات متاحة لحسابك. راجع الإدارة.</p>')}</div>
  ${(i.about||inf.length)?`<div class="card">${i.about?`<h3 style="margin-top:0">عن المجمع</h3><p style="white-space:pre-wrap;line-height:1.8">${esc(i.about)}</p>`:''}${inf.length?`<div class="info">${inf.join('')}</div>`:''}</div>`:''}</div>`;
+ $$('#homeV a.app[data-id]').forEach(el=>{if(!SSO_APPS.includes(el.dataset.id))return;el.onclick=async e=>{ // يفتح التطبيق وأنت داخل بحسابك (تذكرة لمرة واحدة)
+  e.preventDefault();const nw=el.target==='_blank',w=nw?window.open('about:blank','_blank'):null;let url=el.href;el.style.opacity=.6;
+  try{const r=await api('portalTicket',{app:el.dataset.id});if(r.ok)url=el.href.split('#')[0]+'#ibt='+r.ticket}catch(x){}
+  el.style.opacity='';if(w)w.location.href=url;else location.href=url}});
  $('#out').onclick=()=>{SES=null;save();login()};const st=$('#set');if(st)st.onclick=()=>{if(!h.admin)TAB='creds';settings()}}
 
 /* ——— الإعدادات (للمدير) ——— */
